@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { gsap } from "gsap";
 
-function LoaderScreen() {
+function LoaderScreen({ onClick }) {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
@@ -17,7 +17,9 @@ function LoaderScreen() {
     }
   }, [visible]);
 
-  const handleDismiss = () => {
+  const handleDismiss = (event) => {
+    // Send the event to the parent if onClick is provided
+    onClick(event);
     setVisible(false);
   };
 

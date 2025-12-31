@@ -1,9 +1,10 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import PrismaticBurst from '@/components/PrismaticBurst';
 import Lenis from "@studio-freight/lenis";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import LoaderScreen from "@/components/Loader";
+import BackgroundMusic from "@/components/BackgroundMusic";
 
 
 function FadeInText({ children, className = "", threshold = 0.2 }) {
@@ -26,6 +27,7 @@ function FadeInText({ children, className = "", threshold = 0.2 }) {
 }
 
 function Index() {
+    const [musicStarted, setMusicStarted] = useState(false);
     useEffect(() => {
         // === Lenis smooth scroll ===
         const lenis = new Lenis({
@@ -47,7 +49,9 @@ function Index() {
 
     return (
         <div className="relative text-[#f0ebe3] min-h-screen overflow-x-hidden font-['Playfair_Display',serif]">
-            <LoaderScreen />
+            <BackgroundMusic play={musicStarted} />
+            <LoaderScreen onClick={() => setMusicStarted(true)} />
+
             {/* === PRISMATIC BURST BACKGROUND === */}
             <div className="fixed inset-0 -z-10 pointer-events-none">
                 <PrismaticBurst
